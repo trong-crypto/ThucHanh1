@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Book</title>
+    <style>
+        body { font-family: Arial; background: #eee; }
+        .container {
+            width: 500px; margin: 50px auto;
+            background: #f5eccd; /* Màu vàng nhạt giống mẫu trong ảnh */
+            padding: 30px; border: 1px solid blue; /* Viền xanh theo yêu cầu */
+        }
+        h2 { text-align: center; font-weight: bold; }
+        .row { margin: 15px 0; display: flex; align-items: center; }
+        label { width: 120px; font-weight: bold; }
+        /* Style cho ô input chỉ đọc để hiển thị thông tin */
+        .display-input {
+            width: 250px; padding: 5px; border: 1px solid #fff;
+            background: white; color: #333;
+        }
+        .btn-container { text-align: center; margin-top: 20px; display: flex; justify-content: center; }
+        .btn { padding: 8px 25px; border: none; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+        .confirm { background: #a8e4e8; margin-right: 15px; }
+        .back { background: #fbc4c4; color: black; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Xac nhan thong tin da nhap</h2>
+
+    <form th:action="@{/books/save}" th:object="${book}" method="post">
+
+        <div class="row">
+            <label>bookcode</label>
+            <input class="display-input" th:value="*{bookcode}" readonly>
+            <input type="hidden" th:field="*{bookcode}"> </div>
+
+        <div class="row">
+            <label>title</label>
+            <input class="display-input" th:value="*{title}" readonly>
+            <input type="hidden" th:field="*{title}">
+        </div>
+
+        <div class="row">
+            <label>author</label>
+            <input class="display-input" th:value="*{author}" readonly>
+            <input type="hidden" th:field="*{author}">
+        </div>
+
+        <div class="row">
+            <label>category</label>
+            <input class="display-input" th:value="*{category}" readonly>
+            <input type="hidden" th:field="*{category}">
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="btn confirm">Confirm</button>
+
+            <a th:href="@{/books/add}" class="btn back">Back</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

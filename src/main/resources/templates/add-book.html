@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Input</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eee;
+        }
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            background: #d8cfad;
+            padding: 30px;
+            border: 2px solid #aaa;
+        }
+        h2 {
+            text-align: center;
+        }
+        .row {
+            margin: 10px 0;
+        }
+        label {
+            width: 100px;
+            display: inline-block;
+        }
+        input, select {
+            width: 200px;
+            padding: 5px;
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            margin: 10px;
+        }
+        .add {
+            background: #a8d8e8;
+        }
+        .reset {
+            background: #f5b7b1;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>UNG DUNG NHAP SACH</h2>
+
+    <form th:action="@{/books/preview}" th:object="${book}" method="post">
+
+        <div class="row">
+            <label>bookcode</label>
+            <input type="text" th:field="*{bookcode}">
+            <div class="error" th:if="${#fields.hasErrors('bookcode')}" th:errors="*{bookcode}"></div>
+        </div>
+
+        <div class="row">
+            <label>title</label>
+            <input type="text" th:field="*{title}">
+            <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <div class="row">
+            <label>author</label>
+            <input type="text" th:field="*{author}">
+            <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+        </div>
+
+        <div class="row">
+            <label>category</label>
+            <select th:field="*{category}">
+                <option value="Comic" th:selected="${session.selectedCategory == 'Comic'}">Comic</option>
+                <option value="IT" th:selected="${session.selectedCategory == 'IT'}">IT</option>
+                <option value="Novel" th:selected="${session.selectedCategory == 'Novel'}">Novel</option>
+            </select>
+        </div>
+
+        <div style="text-align:center;">
+            <button type="submit" class="btn add">Add</button>
+            <button type="reset" class="btn reset">Reset</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
